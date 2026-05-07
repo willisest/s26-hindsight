@@ -1,0 +1,15 @@
+[Unit]
+Description=Hindsight Rolling Buffer Service
+After=local-fs.target network.target
+
+[Service]
+Type=simple
+User=radxa
+WorkingDirectory=/home/radxa/hindsight_hub
+# Start the video engine in the background, then run the listener
+ExecStart=/bin/bash -c "bash engine.sh & python3 listener.py"
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,11 @@
+[Unit]
+Description=Web Server
+After=network-online.target
+
+[Service]
+ExecStart=/path/to/your/webserver/executable
+Restart=always
+User=your_username
+
+[Install]
+WantedBy=multi-user.target
